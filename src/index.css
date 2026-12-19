@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Forest green (headings, footer, key surfaces) */
+  --color-forest-950: #0b2d11;
+  --color-forest-900: #123f19;
+  --color-forest-800: #17491f;
+  --color-forest-700: #24602a;
+  --color-forest-600: #2f6f29;
+
+  /* Leaf green (taken from the logo emblem) */
+  --color-leaf-500: #5f8f3e;
+  --color-leaf-400: #7fa862;
+
+  /* Subtle light-green backgrounds */
+  --color-mist-50: #f8fbf3;
+  --color-mist-100: #f1f6e8;
+  --color-mist-200: #e1ebd0;
+  --color-mist-300: #cddfb6;
+
+  /* Brand orange (logo ribbon). 700 is the text-safe shade on white. */
+  --color-saffron-500: #f28a16;
+  --color-saffron-600: #dc7508;
+  --color-saffron-700: #b45a06;
+
+  --color-cream: #fbf9f1;
+  --color-ink: #1f2d22;
+  --color-ink-soft: #4a5a4d;
+
+  /* Load-in animations for the hero (set a delay with style={{ animationDelay }}). */
+  --animate-reveal-line: reveal-line 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-scale: fade-scale 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes reveal-line {
+    from {
+      transform: translateY(110%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-scale {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  /* On screens wider than 1920px, scale everything up with the width (16px at 1920,
+     about 21px at 2560) so large monitors are filled instead of showing a small page. */
+  @media (min-width: 1920px) {
+    html {
+      font-size: min(calc(100vw / 120), 28px);
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-forest-800;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-mist-300);
+    color: var(--color-forest-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
